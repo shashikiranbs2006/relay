@@ -1,0 +1,71 @@
+{
+  "name": "relay",
+  "displayName": "Relay",
+  "description": "Multi-Model AI Coding Assistant with Intelligent Fallbacks",
+  "version": "0.1.0",
+  "publisher": "shashikiran",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming & Code GPT",
+    "AI",
+    "Linters"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "relay-sidebar-container",
+          "title": "Relay",
+          "icon": "resources/relay-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "relay-sidebar-container": [
+        {
+          "type": "webview",
+          "id": "relay-sidebar-view",
+          "name": "Relay Assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Relay",
+      "properties": {
+        "relay.priorityQueue": {
+          "type": "array",
+          "description": "Model priority queue configurations.",
+          "default": [
+            { "id": "gemini-2.5-flash", "provider": "gemini", "enabled": true, "priority": 1 },
+            { "id": "llama-3.3-70b", "provider": "groq", "enabled": true, "priority": 2 },
+            { "id": "mistral-small-latest", "provider": "mistral", "enabled": true, "priority": 3 },
+            { "id": "llama-3.1-8b-instant", "provider": "groq", "enabled": true, "priority": 4 }
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build-all",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "webview:install": "npm install --prefix webview",
+    "webview:build": "npm run build --prefix webview",
+    "build-all": "npm run webview:build && npm run build"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.11.0",
+    "@mistralai/mistralai": "^1.1.0",
+    "groq-sdk": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.16.0",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.19.2",
+    "typescript": "^5.0.4"
+  }
+}

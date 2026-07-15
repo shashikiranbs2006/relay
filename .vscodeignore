@@ -1,0 +1,15 @@
+.vscode/**
+.vscodeignore
+tsconfig.json
+esbuild.js
+src/**
+webview/**
+node_modules/**
+out/**
+scratch/**
+tests/**
+.git/**
+.gitignore
+*.docx
+read_docx.py
+*.md
