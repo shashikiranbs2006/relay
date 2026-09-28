@@ -80,7 +80,7 @@ export function useRelayState() {
           break;
         case "stream-token":
           setIsLoading(true);
-          setStreamText((prev) => prev + message.payload.token);
+          setStreamText((prev: string) => prev + message.payload.token);
           break;
         case "stream-end":
           setIsLoading(false);

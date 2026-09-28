@@ -1,4 +1,5 @@
 {
+  "installCommand": "npm install && npm run webview:install",
   "buildCommand": "npm run build:demo",
   "outputDirectory": "dist-demo",
   "framework": "vite"

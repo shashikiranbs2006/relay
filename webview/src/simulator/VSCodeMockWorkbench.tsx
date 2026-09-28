@@ -102,7 +102,7 @@ export function VSCodeMockWorkbench({ children }: VSCodeMockWorkbenchProps) {
           <button
             type="button"
             className="action-btn"
-            onClick={() => setViewMode((m) => (m === "workspace" ? "sidebar-only" : "workspace"))}
+            onClick={() => setViewMode((m: any) => (m === "workspace" ? "sidebar-only" : "workspace"))}
             title="Toggle between full VS Code editor preview and compact sidebar"
           >
             {viewMode === "workspace" ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
@@ -202,7 +202,7 @@ export function VSCodeMockWorkbench({ children }: VSCodeMockWorkbenchProps) {
               {/* Code Surface */}
               <div className={`editor-surface ${highlightCode ? "code-highlight-flash" : ""}`}>
                 <div className="line-numbers">
-                  {lines.map((_, i) => (
+                  {lines.map((_: any, i: number) => (
                     <div key={i} className="line-num">
                       {i + 1}
                     </div>
@@ -211,8 +211,8 @@ export function VSCodeMockWorkbench({ children }: VSCodeMockWorkbenchProps) {
 
                 <pre className="code-content">
                   <code>
-                    {lines.map((line, i) => {
-                      const hasDiagnostic = editorFile.diagnostics.find((d) => d.line === i + 1);
+                    {lines.map((line: string, i: number) => {
+                      const hasDiagnostic = editorFile.diagnostics.find((d: any) => d.line === i + 1);
                       return (
                         <div
                           key={i}
@@ -288,7 +288,7 @@ export function VSCodeMockWorkbench({ children }: VSCodeMockWorkbenchProps) {
 
       {/* Floating Notification Toasts */}
       <div className="simulator-toast-container">
-        {notifications.map((n) => (
+        {notifications.map((n: any) => (
           <div key={n.id} className={`toast-card toast-${n.type}`}>
             <div className="toast-header">
               {n.type === "handoff" && <Zap size={14} color="#f59e0b" />}
@@ -305,7 +305,7 @@ export function VSCodeMockWorkbench({ children }: VSCodeMockWorkbenchProps) {
       {/* VSIX Modal */}
       {showVsixModal && (
         <div className="modal-backdrop" onClick={() => setShowVsixModal(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-card" onClick={(e: any) => e.stopPropagation()}>
             <div className="modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <MessageSquareCode size={18} color="#818cf8" />

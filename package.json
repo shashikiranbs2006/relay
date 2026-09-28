@@ -53,11 +53,12 @@
     "vscode:prepublish": "npm run build-all",
     "build": "node esbuild.js",
     "watch": "node esbuild.js --watch",
+    "postinstall": "npm run webview:install",
     "webview:install": "npm install --prefix webview",
     "webview:build": "npm run build --prefix webview",
     "build-all": "npm run webview:build && npm run build",
     "demo": "npm run dev --prefix webview",
-    "build:demo": "npm run build:demo --prefix webview",
+    "build:demo": "npm run webview:install && npm run build:demo --prefix webview",
     "package": "npm run build-all && npx @vscode/vsce package --no-dependencies"
   },
   "dependencies": {

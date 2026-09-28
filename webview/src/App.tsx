@@ -67,7 +67,7 @@ export default function App() {
     ? state.activeModel.replace("-instant", "").replace("-versatile", "").replace("-latest", "")
     : "None";
 
-  const enabledCount = state.priorityQueue.filter((m) => m.enabled).length;
+  const enabledCount = state.priorityQueue.filter((m: any) => m.enabled).length;
 
   return (
     <div className="dashboard-container">
@@ -112,7 +112,7 @@ export default function App() {
           <button
             type="button"
             className={`panel-tab-btn ${openDropdown === "quotas" ? "active" : ""}`}
-            onClick={() => setOpenDropdown((cur) => (cur === "quotas" ? "none" : "quotas"))}
+            onClick={() => setOpenDropdown((cur: any) => (cur === "quotas" ? "none" : "quotas"))}
             title="Toggle Quotas & Battery Meters"
           >
             <Activity size={12} color={openDropdown === "quotas" ? "#818cf8" : "#a1a1aa"} />
@@ -129,7 +129,7 @@ export default function App() {
           <button
             type="button"
             className={`panel-tab-btn ${openDropdown === "queue" ? "active" : ""}`}
-            onClick={() => setOpenDropdown((cur) => (cur === "queue" ? "none" : "queue"))}
+            onClick={() => setOpenDropdown((cur: any) => (cur === "queue" ? "none" : "queue"))}
             title="Toggle Model Priority Queue"
           >
             <ListOrdered size={12} color={openDropdown === "queue" ? "#818cf8" : "#a1a1aa"} />
