@@ -1,3 +1,5 @@
+import { browserSimulator } from "../simulator/browserSimulator";
+
 declare function acquireVsCodeApi(): {
   postMessage(message: any): void;
   getState(): any;
@@ -17,10 +19,13 @@ export function useVSCode(): VSCodeApi {
     if (typeof acquireVsCodeApi !== "undefined") {
       vscodeInstance = acquireVsCodeApi();
     } else {
-      // Mock for browser environment
+      // Standalone browser / simulator environment
+      // Trigger initial state sync
+      browserSimulator.handleMessage({ type: "request-state" });
+
       vscodeInstance = {
         postMessage: (message: any) => {
-          console.log("Mock VS Code postMessage:", message);
+          browserSimulator.handleMessage(message);
         },
         getState: () => {
           return {};

@@ -55,7 +55,10 @@
     "watch": "node esbuild.js --watch",
     "webview:install": "npm install --prefix webview",
     "webview:build": "npm run build --prefix webview",
-    "build-all": "npm run webview:build && npm run build"
+    "build-all": "npm run webview:build && npm run build",
+    "demo": "npm run dev --prefix webview",
+    "build:demo": "npm run build:demo --prefix webview",
+    "package": "npm run build-all && npx @vscode/vsce package --no-dependencies"
   },
   "dependencies": {
     "@google/generative-ai": "^0.11.0",

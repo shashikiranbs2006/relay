@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Settings, Trash2, MessageSquareCode } from "lucide-react";
+import { Settings, Trash2, MessageSquareCode, Activity, ListOrdered, ChevronDown, X } from "lucide-react";
 import { useRelayState } from "./hooks/useRelayState";
 import { Onboarding } from "./components/Onboarding";
 import { CreditMeters } from "./components/CreditMeters";
@@ -21,6 +21,7 @@ export default function App() {
   } = useRelayState();
 
   const [forceSettings, setForceSettings] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"none" | "quotas" | "queue">("none");
 
   // Check if at least one key is configured
   const hasAtLeastOneKey = state.hasKeys.groq || state.hasKeys.gemini || state.hasKeys.mistral;
@@ -66,6 +67,8 @@ export default function App() {
     ? state.activeModel.replace("-instant", "").replace("-versatile", "").replace("-latest", "")
     : "None";
 
+  const enabledCount = state.priorityQueue.filter((m) => m.enabled).length;
+
   return (
     <div className="dashboard-container">
       {/* Header Panel */}
@@ -103,19 +106,84 @@ export default function App() {
             {activeModelShortName}
           </div>
         </div>
+
+        {/* Collapsible Dropdown Tabs */}
+        <div className="panel-tab-bar">
+          <button
+            type="button"
+            className={`panel-tab-btn ${openDropdown === "quotas" ? "active" : ""}`}
+            onClick={() => setOpenDropdown((cur) => (cur === "quotas" ? "none" : "quotas"))}
+            title="Toggle Quotas & Battery Meters"
+          >
+            <Activity size={12} color={openDropdown === "quotas" ? "#818cf8" : "#a1a1aa"} />
+            <span>Quotas ({enabledCount})</span>
+            <ChevronDown
+              size={12}
+              style={{
+                transform: openDropdown === "quotas" ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 0.2s ease"
+              }}
+            />
+          </button>
+
+          <button
+            type="button"
+            className={`panel-tab-btn ${openDropdown === "queue" ? "active" : ""}`}
+            onClick={() => setOpenDropdown((cur) => (cur === "queue" ? "none" : "queue"))}
+            title="Toggle Model Priority Queue"
+          >
+            <ListOrdered size={12} color={openDropdown === "queue" ? "#818cf8" : "#a1a1aa"} />
+            <span>Priority Queue</span>
+            <ChevronDown
+              size={12}
+              style={{
+                transform: openDropdown === "queue" ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 0.2s ease"
+              }}
+            />
+          </button>
+        </div>
       </div>
 
-      {/* Credit Quotas Bar */}
-      <CreditMeters priorityQueue={state.priorityQueue} credits={state.credits} />
+      {/* Dropdown Drawer for Quotas */}
+      {openDropdown === "quotas" && (
+        <div className="dropdown-drawer">
+          <div className="drawer-header">
+            <span>Model Credit Quotas & Usage</span>
+            <button
+              type="button"
+              className="drawer-close-btn"
+              onClick={() => setOpenDropdown("none")}
+            >
+              <X size={13} />
+            </button>
+          </div>
+          <CreditMeters priorityQueue={state.priorityQueue} credits={state.credits} />
+        </div>
+      )}
 
-      {/* Priority Queue Order List */}
-      <PriorityQueue
-        priorityQueue={state.priorityQueue}
-        onToggle={toggleModel}
-        onMove={moveModel}
-      />
+      {/* Dropdown Drawer for Priority Queue */}
+      {openDropdown === "queue" && (
+        <div className="dropdown-drawer">
+          <div className="drawer-header">
+            <span>Model Priority Queue Order</span>
+            <button
+              type="button"
+              className="drawer-close-btn"
+              onClick={() => setOpenDropdown("none")}
+            >
+              <X size={13} />
+            </button>
+          </div>
+          <PriorityQueue
+            priorityQueue={state.priorityQueue}
+            onToggle={toggleModel}
+            onMove={moveModel}
+          />
+        </div>
+      )}
 
-      {/* Main Chat Streams */}
+      {/* Main Chat Window - Expands to fill available vertical space */}
       <ChatWindow
         messages={state.chatHistory.messages}
         isLoading={isLoading}

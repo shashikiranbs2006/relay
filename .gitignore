@@ -4,6 +4,7 @@ webview/node_modules/
 
 # Build output
 dist/
+dist-demo/
 webview/dist/
 
 # Logs

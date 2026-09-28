@@ -13,3 +13,4 @@ tests/**
 *.docx
 read_docx.py
 *.md
+dist-demo/**

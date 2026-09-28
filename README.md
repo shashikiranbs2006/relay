@@ -6,6 +6,31 @@ With Relay, you can seamlessly string together multiple free-tier and low-cost A
 
 ---
 
+## 🌐 Live Interactive Web Simulator (No Install Needed!)
+
+To showcase Relay to recruiters, collaborators, or anyone who doesn't have VS Code installed:
+
+1. Run the interactive web playground locally:
+   ```bash
+   npm run demo
+   ```
+   *Opens `http://localhost:5173/` in your browser with a complete interactive VS Code workbench simulator!*
+
+2. **Deploy to Vercel / GitHub Pages** in 1 click:
+   ```bash
+   npm run build:demo
+   ```
+   *Generates the standalone static website bundle in `dist-demo/`.*
+
+### What can visitors test in the simulator?
+* ⚡ **Simulate 429 Rate Limit**: Watch Gemini hit rate limit, auto-failover to Groq (`llama-3.3-70b`), and summarize context in real-time.
+* 📊 **Simulate 80% Quota Trigger**: Experience pre-emptive queue re-routing before quota exhaustion occurs.
+* 💻 **Interactive Code Insertion**: Click *"Insert at cursor"* to watch Relay inject fixes directly into the simulated editor and resolve compiler diagnostics!
+* 🔄 **Priority Queue Reordering**: Reorder and toggle models dynamically.
+
+---
+
+
 ## 🚀 Key Features
 
 *   **Multi-Model Sidebar Interface:** A sleek, fully interactive dashboard built with React and TypeScript inside your VS Code sidebar.
